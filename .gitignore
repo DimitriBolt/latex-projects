@@ -1,28 +1,38 @@
-# LaTeX build artifacts
+# LaTeX auxiliary files (anywhere in project)
 *.aux
 *.log
 *.out
 *.toc
 *.lof
 *.lot
-*.fls
-*.fdb_latexmk
 *.synctex.gz
-*.synctex(busy)
+*.fdb_latexmk
+*.fls
 *.bbl
 *.blg
-*.idx
-*.ilg
-*.ind
-*.bcf
-*.run.xml
-*.nav
-*.snm
-*.vrb
-*.xdv
 
-# PDF — раскомментируй если НЕ хочешь хранить PDF в Git
-# *.pdf
+# Output directory (all compilation happens here)
+out/
 
-# VS Code / Cursor
-.vscode/settings.json
+# PDF files in root (to prevent duplicates)
+/biosphere2_master.pdf
+/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*~
+*.bak

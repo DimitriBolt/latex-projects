@@ -1,0 +1,232 @@
+% ENSO Variability in Reanalysis Products
+% Authors: Kay Poonawala, Ruthie Dierdorff
+% Date: March 18, 2025
+
+\section*{Abstract}
+
+El Niño-Southern Oscillation (ENSO) is the dominant mode of variability in the tropical Pacific, with significant global impacts. While renalysis products provide valuable insights into ENSO dynamics, discrepancies between datasets can affect interpretations of its variability and teleconnections. This study examines ENSO variability over the past $\sim$40 years using three reanalysis datasets: ERA5, NOAA/NCEP, and JRA-55. We will apply Empirical Orthogonal Function (EOF) analysis to extract dominant spatial patterns and principal components (PCs) of sea surface temperature anomalies. To further understand ENSO's influence on other climatological fields like precipitation, we regressed these fields onto the leading PCs. Additionally, we will conduct spectral analysis on the Oceanic Niño Index using the multitaper method to evaluate ENSO's periodicities between reanalysis products. We found that although the reanalysis products agreed in the periodicity and orthogonal modes of ENSO, the precipitation associated with ENSO was different between products, emphasizing the sensitivity of precipitation to changes in sea surface temperature. By comparing ENSO characteristics across different reanalysis datasets, this study assesses the robustness of observed variability and identifies potential biases, contributing to a better understanding of ENSO representation in reanalysis products.
+
+\section{Introduction}
+
+ENSO plays an important role in the climate of the tropical Pacific, with far-reaching global teleconnections. These events influence precipitation patterns, hurricane activity, droughts, and monsoons, significantly impacting agriculture and economies worldwide (Zebiak et al., 2015). ENSO is driven by interactions between the ocean and atmosphere, primarily through changes in atmospheric circulation and fluctuations in sea surface temperature (SST) anomalies. These variations push ENSO into one of its two phases: El Niño, characterized by anomalous warming in the the central and eastern equatorial Pacific, and La Niña, marked by cooler than normal SSTs in the same region.
+
+Because of ENSO's global impacts, understanding how it may change in the future due to greenhouse gas forcing is one of the most compelling problems in climate science today. Despite significant advances in ENSO prediction, challenges remain in forecasting its onset, intensity, and duration (McPhaden, 2015). ENSO variability arises from complex interactions between the ocean and atmosphere, which are influenced by both internal climate variability and external forcing. While dynamical and statistical models have improved, uncertainties persist due to model biases, limited observational coverage in key regions, and the chaotic nature of the climate system.
+
+Many metrics exist for monitoring ENSO. The Oceanic Niño Index (ONI) quantifies the SST anomalies in the Nino 3.4 region, providing a simple measure of ENSO state. However, more comprehensive analyses employ Empirical Orthogonal Function (EOF) decomposition to extract dominant spatial patterns and variability. EOF-based approaches have been instrumental in characterizing its periodicities and distinguishing different ENSO ``flavors'', such as the canonical Eastern Pacific El Niño and the Central Pacific El Niño (Kao et al., 2009).
+
+Reanalysis products, which assimilate observational data into climate models, are often used to study ENSO dynamics (Kumar et al., 2012). However, discrepancies between reanalysis datasets can arise due to differences in data assimilation techniques, observational coverage, and model parameterizations (Compo et al., 2011). Trenberth et al. (2001) highlighted significant inconsistencies between reanalyses in tropical climate fields like temperature and moisture. Other studies found that the NCAR NCEP reanalysis underestimates tropical precipitation, likely due to a weak representation of the divergent circulation (Trenberth \& Guillemot, 1998). These biases can affect the representation of ENSO-related atmospheric processes, such as Walker circulation and deep convection, influencing the interpretation of ENSO's impacts on global climate. Given these uncertainties, it is essential to compare multiple reanalysis datasets to assess their robustness in capturing ENSO variability and associated teleconnections.
+
+\section{Methods}
+
+\subsection{Data}
+
+In order to answer these questions, we will perform analyses on reanalysis data from the following sources: ERA5, NOAA/NCEP, and JRA-55. An overview of these datasets is provided below in Table \ref{tab:enso_datasets}. By performing analysis on these data sets over the same time periods, we can compare the accuracy of their representation of ENSO dynamics. From each of these sources, we will extract the sea surface temperature (SST) at given time and space intervals over the tropical Pacific region from 1979 to 2020. The tropical Pacific region is given by longitudes between 130 and 290 degrees and latitudes between -30 and 30 degrees. We will be using monthly resolution data, and the spacing between grid cells will vary with reanalysis products, but can be interpolated or regridded to match.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{2.2cm}|p{2cm}|p{2.2cm}|p{3.5cm}|p{3.5cm}|}
+\hline
+\textbf{Reanalysis Product} & \textbf{Time Coverage} & \textbf{Spatial Resolution} & \textbf{Strengths} & \textbf{Limitations} \\
+\hline
+ERA5
+
+Produced by: European Centre for Medium-Range Weather Forecasts (ECMWF) & 1940-present & $\sim$31 km ($\sim$0.25° grid) & High resolution, comprehensive uncertainty estimates, better assimilation of satellite and in situ observations & Some biases in precipitation and cloud cover, and challenges in representing deep convection \\
+\hline
+NOAA/NCEP
+
+Produced by: National Oceanic and Atmospheric Administration (NOAA) & 1948-present & $\sim$210 km ($\sim$2.5° grid) & Long-term coverage and satellite data assimilation & Coarser resolution than ERA5, and some issues with tropical precipitation and energy balance \\
+\hline
+JRA-55
+
+Produced by: Japan Meteorological Agency (JMA) & 1958-present & $\sim$55 km ($\sim$0.5625° grid) & Long time coverage, improved representation of stratospheric processes & Lower resolution than ERA5, fewer assimilated satellite datasets in early years, potential biases in temperature trends \\
+\hline
+\end{tabular}
+\caption{Overview of time coverage, spatial resolution, strengths, and limitations of each dataset}
+\label{tab:enso_datasets}
+\end{table}
+
+\subsection{Empirical Orthogonal Function Analysis}
+
+To understand the dominant spatial modes of variability in the tropics and how they change with time, we will apply EOF analysis. This method decomposes the dataset in terms of orthogonal basis functions, which are chosen to account for as much variance as possible in the data. The basis functions are found by computing the eigenvectors of the covariance matrix of the dataset.
+
+In this study, we will apply EOF analysis to sea surface temperature (SST) anomalies in the tropical Pacific. Prior to analysis, these anomalies must be detrended to remove any nonlinear trends associated with greenhouse gas forcing, ensuring that the extracted EOFs primarily reflect the internal variability of the climate system rather than long-term external influences. Figure \ref{fig:enso_eof_example} shows EOF analysis applied to SST anomalies from the Tropical Pacific.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{\imgpath fig_05_01.jpeg}
+\caption{First two leading spatial modes and principal components from EOF analysis of the Tropical Pacific SST anomalies from ERA5 dataset}
+\label{fig:enso_eof_example}
+\end{figure}
+
+To further refine our analysis, we may consider applying Rotated Empirical Orthogonal Function (REOF) analysis, which can provide a more physically interpretable representation of variability. While traditional EOF analysis identifies orthogonal modes that maximize explained variance, these modes can sometimes mix distinct physical patterns, making interpretation challenging. REOF analysis, on the other hand, applies a rotation to the EOFs, often using varimax rotation, to improve spatial localization and reduce the mixing of patterns. Lian and Chen (2012) demonstrated that REOF analysis can be particularly useful for studying tropical Pacific SST variability, as it helps distinguish physically meaningful modes of ENSO variability, such as the canonical Eastern Pacific El Niño and the Central Pacific El Niño. Given its advantages, incorporating REOF analysis could help us identify and separate key ENSO-related SST patterns in the tropical Pacific. We also may regress other climatological fields like precipitation onto the principal components to assess ENSO teleconnections in other regions.
+
+\subsection{Spectral Analysis}
+
+To analyze the dominant temporal periodicities of ENSO, we will perform spectral analysis on the SST anomalies from the given region. The anomalies calculated by subtracting the temperature from the average temperature--that is, the SST anomaly for January of 1981 would be the average temperature of January 1981 minus the average temperature of all Januarys from the data set. Then, we take a global mean for each time slice by appropriately weighting the data. Since the data is stored as a latitude-longitude grid, we must weigh it by the cosine of the latitude so that it accurately represents the curvature of Earth's surface. If we weighted everything the same, we would be overrepresenting the higher latitudes because grid cells in higher latitudes are much smaller in area.
+
+Before performing the spectral analysis, we must account for non-periodic trends in the time series which may affect the spectral analysis. This can be done by detrending the data--taking the weighted global mean and subtracting a rolling global mean. Figure \ref{fig:enso_detrended} below shows the global mean SST anomaly time series compared to the detrended global mean SST anomaly time series for the ERA5 reanalysis data set, where you can clearly see the rising trend in the SST anomaly which was removed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{\imgpath fig_05_02.jpeg}
+\caption{Global mean and detrended global mean SST anomalies from the ERA5 dataset}
+\label{fig:enso_detrended}
+\end{figure}
+
+After preparing the data, we will perform spectral analysis using the multitaper method (MTM). Spectral analysis, like a Fourier transform, converts a signal from the time domain to the frequency domain to show the dominant periodicities of a given time series. However, instead of showing the given parameter as a function of frequency instead of time like a Fourier transform does, a spectral analysis shows the power spectral density of the frequencies in the given time series.
+
+Spectral analysis can be performed by executing a fast Fourier transform (FFT) on a discrete ``frame'' of data, and then converting to power spectral density from a process of averaging and finding the root-mean-square (Welch, 1967). The discrete frames of data filtered with tapers so that the data on the edges does not weigh as heavily, preventing spectral leakage. For example, a direct spectrum estimate with some tapering function $x(n)$ over a window $D_n$ would be given by:
+
+\begin{equation}
+S_D(\omega) = \left| \sum_{n=0}^{N-1} x(n) D_n e^{-i\omega n} \right|^2
+\label{eq:enso_direct_spectrum}
+\end{equation}
+
+(Thomson, 1982).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{\imgpath fig_07_01.png}
+\caption{The orthogonal Slepian functions applied to a time series to yield the multitaper spectral analysis (Sawa et al., 2021)}
+\label{fig:enso_slepian}
+\end{figure}
+
+In this study, we will use the multitaper method through the package nitime in Python. The multitaper method uses a specific set of multiple tapers which yield multiple independent analyses. Then, a high-resolution spectrum estimate at a given $f_0$ becomes
+
+\begin{equation}
+S(f; f_0) = \left| \sum_{k=0}^{K-1} U(N, W; f - f_0) w_k(f_0) y_k(f_0) \right|^2
+\label{eq:enso_multitaper}
+\end{equation}
+
+where $U_k$ are the discrete prolate spheroidal wave functions (Slepian functions), $y_k$ are expansion coefficients windowed by the Slepian functions and $d_k$ are coefficient weights defined in a specific way to minimize the error (Thomson, 1982). This process is visualized in Figure \ref{fig:enso_slepian}. In the multitaper method, these multiple analyses are averaged to provide a more accurate result by minimizing spectral leakage (Prieto, 2022). Because of this, the multitaper method is good for shorter time series (Thomson, 1982). Our time series will be around 500 data points over 40 years, but the expected periodicities are 3-5 years so our data set could be considered somewhat short compared to those frequencies.
+
+We will implement spectral analysis using the nitime package on the given data sets with the same parameters and compare the power spectral densities of each reanalysis set. Figure \ref{fig:enso_psd_example} below shows an example of the power spectral densities from the ERA5 data set using 3 tapers and the multitaper package.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{\imgpath fig_08_01.png}
+\caption{Spectral analysis from ERA5 data using the multitaper package with 3 tapers}
+\label{fig:enso_psd_example}
+\end{figure}
+
+After performing spectral analysis, we perform Monte Carlo simulations to see which peaks are significant. We first generate a red noise series, where each data point is related to the previous point by
+
+\begin{align}
+x_1 &= w_1 \nonumber \\
+x_{j+1} &= r x_j + \sqrt{1 - r^2} w_{j+1}, \quad j \geq 1
+\label{eq:enso_red_noise}
+\end{align}
+
+where $w_i$ are the values of a white noise spectrum. Red noise is characterized by having a stronger spectrum at lower frequencies (Bretherton, 2014). The $r$ value is gathered from our SST anomaly time series using the nitime package. Then, we perform a multitaper analysis on the red noise time series. A single simulation is given in Figure \ref{fig:enso_monte_carlo_single}. We performed 1000 simulations and plotted the 5th percent to 95th percent quantiles as a red shaded region (see Figure \ref{fig:enso_monte_carlo}). The peaks of the SST anomaly power spectral density that stick out of the red noise spectrum are therefore not a result of random climate fluctuations, but significant in describing the ENSO behavior.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{\imgpath fig_09_01.png}
+\caption{The power spectral density of one red noise time series generated using Monte Carlo simulation, on top of the multitaper spectrum from the ERA5 dataset}
+\label{fig:enso_monte_carlo_single}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{\imgpath fig_10_01.png}
+\caption{The 5-95\% percentile of 1000 Monte Carlo simulations from the ERA5 dataset}
+\label{fig:enso_monte_carlo}
+\end{figure}
+
+\subsection{Precipitation Regression}
+
+To assess how precipitation patterns are related to dominant modes of atmospheric variability, we apply linear regression between satellite-based precipitation data and the first principal component (PC1) derived from an Empirical Orthogonal Function (EOF) analysis of various reanalysis datasets. We then perform a gridpoint-wise linear regression of the satellite precipitation time series onto PC1. For each grid cell in the precipitation dataset, we fit a linear model: where $P(t, x, y)$ is the precipitation anomaly time series at a given grid cell, $PC1(t)$ is the principal component time series, and $a$ is the regression coefficient.
+
+\section{Results}
+
+We investigated variability in sea surface temperature (SST) over the tropical Pacific using three atmospheric reanalysis datasets: ERA5, JRA-55, and NOAA NCEP. Our analysis included spectral analysis of SST anomalies, empirical orthogonal function (EOF) decomposition, and linear regression of global precipitation fields onto the leading principal component (PC1) associated with ENSO variability.
+
+\subsection{Spectral Analysis}
+
+Figure \ref{fig:enso_psd_all} displays the power spectral density (PSD) as a function of period (in years per cycle) for the ERA5, JRA-55, and NOAA NCEP datasets, respectively. All three datasets exhibit prominent spectral peaks in the 3--7 year band, consistent with the expected periodicity of the El Niño--Southern Oscillation (ENSO). Specifically, ERA5 (Figure \ref{fig:enso_psd_all}) shows dominant peaks at $\sim$3.2 and $\sim$4.1 years, while JRA-55 (Figure \ref{fig:enso_psd_all}) has peaks around $\sim$2.9 and $\sim$3.2 years. NOAA NCEP (Figure \ref{fig:enso_psd_all}) reveals a broader distribution with notable peaks at $\sim$3.1, $\sim$3.5, and $\sim$5.0 years. The red shaded areas denote the 95\% confidence intervals from Monte Carlo simulations, indicating that the identified peaks are statistically significant. These consistent spectral features across reanalysis products suggest robust representation of ENSO-related variability in SST across different datasets.
+
+\subsection{EOF Analysis of SST Anomalies}
+
+We next performed EOF analysis on SST anomalies in the tropical Pacific (20°S--20°N, 140°E--80°W). Figure \ref{fig:enso_eof_all} shows the spatial structure of the leading EOF mode (EOF1) for ERA5, JRA-55, and NOAA NCEP, respectively. All three EOF1 patterns capture the characteristic ENSO structure: a zonally-elongated anomaly extending from the central to eastern equatorial Pacific, with weaker dipoles off the equator.
+
+The variance explained by EOF1 is 31.93\% in ERA5 (Figure \ref{fig:enso_eof_all}), 24.14\% in JRA-55 (Figure \ref{fig:enso_eof_all}), and 32.43\% in NOAA NCEP (Figure \ref{fig:enso_eof_all}). While the magnitudes and exact shapes vary slightly, the spatial coherence and overall pattern of variability are consistent, again underscoring the robustness of ENSO detection across products.
+
+\subsection{Precipitation Response to ENSO}
+
+In contrast to the consistency found in SST variability, the regression of precipitation anomalies onto the first principal component (PC1) reveals more divergent results (Figure \ref{fig:enso_precip_all}). These maps show the linear regression coefficients of precipitation (in mm/day per one standard deviation of the ENSO index) derived from the PC1 of each reanalysis dataset.
+
+ERA5 (Figure \ref{fig:enso_precip_all}) displays precipitation anomalies that align closely with well-established ENSO teleconnections. For instance, it captures the dry anomalies over northern South America and Indonesia, and wet anomalies over the central Pacific and eastern Africa--patterns often observed during El Niño events.
+
+However, both JRA-55 and NOAA NCEP exhibit less pronounced and less coherent patterns (Figure \ref{fig:enso_precip_all}). JRA-55's precipitation regression map appears spatially noisy, with weaker zonal coherence in the tropical Pacific (Figure \ref{fig:enso_precip_all}). NOAA NCEP shows a few stronger signals, but some regions (e.g., Africa and the Indian Ocean) display anomalies that are not typically associated with ENSO, suggesting possible differences in coupling between SST and precipitation (Figure \ref{fig:enso_precip_all}).
+
+Overall, while the spectral and EOF analyses show good agreement between ERA5, JRA-55, and NOAA NCEP in capturing ENSO-related SST variability (in terms of both frequency and spatial structure), significant differences emerge in how each product reflects precipitation impacts associated with ENSO. Among the three, ERA5 appears to best capture the expected precipitation response, consistent with known ENSO teleconnection patterns.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\imgpath fig_11_01.png}
+\caption{Power spectral density of SST anomalies averaged over the tropical Pacific (5°S--5°N, 160°E--90°W) for ERA5, JRA-55, and NOAA NCEP. All reanalysis products show significant spectral peaks between 3--7 years, consistent with ENSO periodicity. Shaded areas represent 95\% confidence intervals from Monte Carlo simulations}
+\label{fig:enso_psd_all}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\imgpath fig_13_01.png}
+\caption{Spatial patterns of the first empirical orthogonal function (EOF1) of SST anomalies for ERA5, JRA-55, and NOAA NCEP, showing the characteristic ENSO structure with zonally elongated anomalies along the equator. Variance explained by EOF1 ranges from 24--32\%}
+\label{fig:enso_eof_all}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\imgpath fig_14_01.png}
+\caption{Linear regression of GPCP precipitation anomalies onto the first principal component of SST for each dataset. ERA5 captures expected ENSO-related precipitation patterns, while JRA-55 and NOAA NCEP exhibit weaker and less consistent spatial responses}
+\label{fig:enso_precip_all}
+\end{figure}
+
+\section{Conclusion}
+
+In this study, we examined the behavior of ENSO by using EOF analysis and spectral analysis on different reanalysis datasets. These two methods allowed us to examine dominant spatial and temporal modes of ENSO. Finally, we performed a linear regression with the principal components from the EOF analysis onto satellite precipitation data to see how ENSO affects precipitation across the globe.
+
+In our spectral analysis, we saw significant power spectral density peaks around 3-5 years which were shown to be not a part of red noise associated with climate fluctuations. The deviations between each reanalysis set could be caused by the different time windows in each dataset, or they could be from more fundamental distinctions in the models behind each reanalysis set. However, there is not a large deviation between each dataset, and all the values fall within the observed periodicities that characterize ENSO. This can imply that each of these reanalysis datasets are sufficiently modeling the periodic behavior of ENSO.
+
+In our EOF analysis, we saw the spatial distributions of the first EOF that match the expected SST anomaly pattern of ENSO. The corresponding variances were all in a similar range (from 24-33\%). The small deviations could come from the deviations in SST values from the different models behind the reanalysis datasets. Overall, each of the spatial patterns are very similar and accurately represent ENSO's behavior, suggesting that each of the reanalysis datasets are modeling ENSO's spatial behavior well.
+
+In our precipitation regression, we saw significant variations between reanalysis datasets. Only ERA5 showed the expected behavior, and the other reanalysis sets showed unexpected results that do not correlate to the observed behavior. One factor which could affect this is that JRA-55 and NOAA/NCEP do not have SST temperatures, so we used the air temperature at the highest pressure (i.e. lowest altitude) provided. Whether this was the factor that affected these results or not, this demonstrates the sensitivity of precipitation to small deviations in SST. Other differences between reanalysis products which could have caused these discrepancies could be the different time periods and spatial resolutions from each of the datasets, or the more fundamental differences in the models behind the reanalysis sets.
+
+To continue examining the validity of these reanalysis products, we should seek to determine the driving cause of the precipitation differences. To do this, we could use the rotated EOF method, which relaxes the orthogonality constraint and can lead to more physically interpretable modes. We could then use the EOF1s from that method and regress them onto precipitation data and see if there are differences between the rotated EOF and normal EOF results. We could also use different reanalysis datasets to see what results those yield. If other datasets with SST values yielded similar or different results from the ERA5 dataset, we could see if the SST vs. air temperature values were causing the differences in results. Comparing each of these results between datasets can help us understand which behaviors may be fundamental to ENSO itself and which may be a phenomenon of the reanalysis methods. Understanding the behavior of ENSO is vital since it influences many climate phenomena around the globe.
+
+\section*{Acknowledgements}
+
+The authors thank Dr. Ildar Gabitov and Dimitri Bolt for their assistance with this project.
+
+\section*{References}
+
+\begin{enumerate}
+    \item Bretherton, C. S. (2014). Lecture 11: White and red noise [PDF document]. Retrieved from https://atmos.washington.edu/$\sim$breth/classes/AM582/lect/lect8-notes.pdf
+
+    \item Compo, G. P., Whitaker, J. S., Sardeshmukh, P. D., Matsui, N., Allan, R. J., Yin, X., ... \& Worley, S. J. (2011). The twentieth century reanalysis project. Quarterly Journal of the Royal Meteorological Society, 137(654), 1-28.
+
+    \item Hannachi, A. (2004). A primer for EOF analysis of climate data. Department of Meteorology, University of Reading, 1(29), 3.
+
+    \item Kao, H. Y., \& Yu, J. Y. (2009). Contrasting eastern-Pacific and central-Pacific types of ENSO. Journal of Climate, 22(3), 615-632.
+
+    \item Kumar, A., \& Hu, Z. Z. (2012). Uncertainty in the ocean--atmosphere feedbacks associated with ENSO in the reanalysis products. Climate Dynamics, 39, 575-588.
+
+    \item Lian, T., \& Chen, D. (2012). An evaluation of rotated EOF analysis and its application to tropical Pacific SST variability. Journal of Climate, 25(15), 5361-5373.
+
+    \item McPhaden, M. J. (2015). Playing hide and seek with El Niño. Nature Climate Change, 5(9), 791-795.
+
+    \item Prieto, G. A. (2022). The Multitaper Spectrum Analysis Package in Python, Seismol. Res. Lett. 93, 1922--1929, https://doi.org/10.1785/0220210332.
+
+    \item Sawa, T., Yamada, T., \& Obata, Y. (2021). Power spectrum and spectrogram of EEG analysis during general anesthesia: Python-based computer programming analysis. Journal of Clinical Monitoring and Computing, 36(3). https://doi.org/10.1007/s10877-021-00771-4.
+
+    \item Thomson, D. J. (1982). Spectrum estimation and harmonic analysis. Proceedings of the IEEE, 70(9), 1055--1096. https://doi.org/10.1109/proc.1982.12433
+
+    \item Trenberth, K., Guillemot, C. Evaluation of the atmospheric moisture and hydrological cycle in the NCEP/NCAR reanalyses. Climate Dynamics 14, 213--231 (1998). https://doi.org/10.1007/s003820050219
+
+    \item Trenberth, K. E., Stepaniak, D. P., Hurrell, J. W., \& Fiorino, M. (2001). Quality of reanalyses in the tropics. Journal of Climate, 14(7), 1499-1510.
+
+    \item Welch, P. (1967). The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms. IEEE Transactions on Audio and Electroacoustics, 15(2), 70--73. https://doi.org/10.1109/tau.1967.1961901
+
+    \item Zebiak, S. E., Orlove, B., Muñoz, Á. G., Vaughan, C., Hansen, J., Troy, T., ... \& Garvin, S. (2015). Investigating El Niño-Southern Oscillation and society relationships. Wiley Interdisciplinary Reviews: Climate Change, 6(1), 17-34.
+\end{enumerate}

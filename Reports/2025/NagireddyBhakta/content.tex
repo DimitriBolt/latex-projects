@@ -1,0 +1,151 @@
+% Modeling CO2 Uptake by Basalt
+% Authors: Balaaji Nagireddy, AJ Bhakta
+% Date: May 11, 2025
+
+\section{Abstract}
+
+Our goal is to analyze and model the change in uptake from Carbon Dioxide (CO$_2$) in the atmosphere and in the soil when Basalt is present within the soil, using data supplied by Biosphere~2 and the University of Arizona. Although this is a fairly new study at Biosphere~2, our data set is provided by a University of Arizona PhD grad student, Ilya Kuk. To create our model, we used Python and other add-ons such as PyCharm and GitHub, among others, to create a virtual environment to emulate the Biosphere~2 project in order to understand how this model behaves and how Carbon Dioxide uptake is affected. Our goal is to understand how carbon dioxide in the atmosphere and soil is affected by the presence of basalt.
+
+\section{Introduction}
+
+In order to understand our model, we had to visit Biosphere~2, which is also affiliated with the University of Arizona. Upon arrival, we were able to ask questions to familiarize ourselves better with the study being conducted on Carbon Dioxide uptake by Basalt in a controlled environment. At Biosphere~2, researchers are working on a contraption named (Landscape Evolution Observatory) `LEO,' which practically emulates a field hill slope that contains soil and Basalt well mixed together, approximately summing to 500 metric tons. Every so often, researchers take core samples from the soil in the LEOs and record how the basalt changes over time. In total, there are three separate LEO system field hill slopes, each of which contains 1700 sensors measuring an array of assessments, including Carbon Dioxide, Temperature, Hydro-wave Sensors, Anemometers, 3-D Anemometers, Salt Water potential matrix and air matrix, Metabolic with microorganisms to find uptake~\cite{leo}. These measurements are used precisely to calculate what goes in and what comes out by looking at carbon dioxide readings not only in the soil but also above the soil in the nearby atmosphere. The researchers at Biosphere~2 also take into account the vasculars when they try to emulate the LEO in the most natural way possible. This means that most outside factors of nature are emulated in the sample, including frost on the top of the soil, wind, rain, heat, other types of weathering, and photosynthesis.
+
+From our visit, we were able to visibly see photosynthesis occurring on the surface level in only some parts of the LEO field hill slopes. It seems as if moss was growing on the basalt on top of the soil in some parts, but not uniformly throughout the LEO. This is our easiest and first result, confirming that carbon dioxide was present not only in the soil but also in the atmosphere above, because photosynthesis cannot occur without oxygen, sunlight, and carbon dioxide. Researchers working on the LEO system confirmed that most of the outside factors are controlled, meaning they rain the LEO field hill slopes every 2 weeks, including looking at measurements before, during, and after raining the LEOs, and also looking at the small chamber flux measurements every 2 weeks. Among the total 3 LEO field hill slopes, the researchers look at 13 different, random sample locations when taking measurements. Before conducting our work for this modeling project, researchers at Biosphere~2 have advised us to work with older data sets from the beginning of their work, dating back to the summer of 2024, in order to get accurate and precise readings, as the equipment over time has not been calibrated and may not give accurate results over the past 4--5 months; however, any data provided will come from Biosphere~2 regardless.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_03_01.jpeg}
+\caption{A photo of a LEO. The LEO is located in a greenhouse, as seen in the photo.}
+\label{fig:leo_greenhouse}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_04_01.jpeg}
+\caption{A close-up of the soil and basalt in the LEO. The green and brown regions are due to moss growth and photosynthesis on the surface.}
+\label{fig:leo_closeup}
+\end{figure}
+
+\section{The Data}
+
+\subsection{Methods}
+
+Our work mostly comes from the use of a virtual environment created in Python, including the use of PyCharm, NumPy, GitHub, Miniconda, and other libraries. We are able to organize and add all factors and vasculars, as mentioned above in the introduction, in order to emulate the LEOs at Biosphere~2 into our virtual environment. We will attempt to build models for the data based on machine learning.
+
+\subsection{Tools}
+
+We will be using Python as our primary programming language in a Conda environment. We will be using the following Python packages to investigate the data. Numpy is used for its numeric computation features. Scikit-learn and Pytorch are packages for machine learning. Pandas is a data management package, and Matplotlib is used to plot diagrams.
+
+\begin{enumerate}
+    \item Numpy package
+    \item Pandas package
+    \item Pytorch
+    \item SciKit-learn
+    \item Matplotlib
+\end{enumerate}
+
+\subsection{Exploratory Data Analysis/Background Information}
+
+We worked with exploratory data analysis. In this part of the project, we studied the various relationships between the features of the data. We achieved this by using the tools present in Pandas and Matplotlib. Pandas was used to store and manipulate the data, and Matplotlib was used to plot various graphs of the data. We also identified outliers in the data during this stage. This was done with Pandas data manipulation functions, and from the visual data from the graphs we plotted. A portion of the exploration was completed simultaneously with the Pre-Processing. I will explain this in the next section of this report. Based on references~\cite{boruah2025basalt,huang2024study,raza2022carbon}, we saw a defined relationship between the CO$_2$ uptake, the chemical composition of basalt, temperature, rainfall, and pressure. We looked at these relationships with data before and after preprocessing to see if there is any simple relation. If we saw any features that did not have a clearly defined relationship with the target value, we removed them, thereby reducing training time for the model. Time as a feature plays a very interesting role in the process of building a model or exploring data. I will show some graphs after the next section.
+
+\subsection{Data Pre-Processing}
+
+This is the next step after exploring the data. Here, we created a dataset with the outliers removed. We also removed or imputed incomplete data points. There are many ways to impute the data. We tried a few ways and selected the ones that work best during the Tuning stage of the project. We found that there was no data for approximately no data for about 300 days. There were also several readings where the CO$_2$ value was very high. We removed those points because we believed they were outliers. We also have some sensors that gave CO$_2$ values that were quite low. We weren't sure if those datapoints were invalid or actual readings. We made models with and without those data points. We wanted to modify the data to account for calibration errors and the like. However, we couldn't find any information on that. Once more, we will explore this data, but this time in our modified datasets. We also created a dataset that contains the Z-normalized form of the data. The reason for this will be explained later. Once the data cleaning and exploration were done, we divided the datasets into training and test sets. We used the 80-20 split. Next, we moved on to the stage where we built models. It was mentioned to us that the data from the sensors in recent weeks is not accurate due to calibration issues. It is essential that we cut such data from the dataset. We learned during this stage that the CO$_2$ sensors didn't read the CO$_2$ mineralized in the Basalt, but rather the CO$_2$ concentration in the air in the pores surrounding the sensor. We will discuss the effects of this in a later section.
+
+Below, I have some graphs I plotted during the EDA and pre-processing stage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{fig_07_01.png}
+\includegraphics[width=0.49\textwidth]{fig_07_02.png}
+\caption{CO$_2$ concentration in pores around the rock vs time. In the first graph, we included the low CO$_2$ values. They were removed in the second graph.}
+\label{fig:co2_time_comparison}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{fig_07_03.png}
+\includegraphics[width=0.49\textwidth]{fig_07_04.png}
+\caption{Left: CO$_2$ concentration in pores vs pressure. Right: pressure vs time. All readings are for sensor 1 (zero readings removed from plots).}
+\label{fig:co2_pressure}
+\end{figure}
+
+\subsection{Machine Learning Formulation and Algorithms}
+
+We used SciKit-learn and Pytorch to build the Machine Learning models. There are many ML algorithms we tried. We started with simple linear regression and then moved on to Support Vector Machines with kernel functions. These models were not the most accurate.
+
+Neural networks do well with predicting soil chemistry~\cite{yao2023application}. We trained various recurrent neural networks (RNNs), convolutional recurrent neural networks (CNNs), and deep neural networks (DNNs). These models should be capable of capturing the effect of moss on CO$_2$ absorption. It is important to note that we don't have direct measurements of the moss here. However, the effect of moss should be reflected in the various features. Also, the data we fed into this was normalized. This is because it increases the efficiency of learning and allows for features with low numeric values to show their effect on the target feature.
+
+We also looked for some pre-trained models on Kaggle, DataBricks, GitHub, and other research papers. There are quite a few neural network models involving soil chemistry~\cite{yao2023application}. We hoped to use fine-tuning on such models to get better results. However, we didn't find models that would suit our specific needs. There isn't much continuous monitoring of basalt for CO$_2$ in the natural world under natural conditions. There were a few carbon sequestration projects. However, the conditions there were vastly different from what the LEOs are doing.
+
+Model accuracy will likely be measured by using the residual sum of squares (RSS). The loss function will thus be based on that. We will also use regularization with the L2 norm. In essence, what we were doing was feeding it past data and asking it to predict future data. This should work because of the periodicity of the system. We tried feeding various amounts of data in the hope of getting future predictions.
+
+\subsection{Model Tuning}
+
+This stage comes in after most of the code for the models is written. There are many different ways of tuning this model. We adjusted the data-cleaning process to increase or decrease the number of outliers. The next stage is hyperparameter tuning, which is very computationally expensive~\cite{yao2023application}. The end goal of all this tuning is to improve the accuracy of the model without overfitting. We also tried out different normalization techniques in search of more accurate models.
+
+\section{Conclusion and Results}
+
+In conclusion, we used our methods to tune our model to show as much accuracy and precision as possible in attempts to emulate the LEO project at Biosphere~2, showing the change in carbon dioxide in the soil with basalt and above it in the atmosphere as well.
+
+However, the results we obtained were very bad, to say the least. The best model was undoubtedly the TCN. We also ended up using 200 epochs for most of the models because it was often enough, as shown below.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_09_01.png}
+\caption{Training and Test Loss vs Epoch. The MSE loss is low in the above figure because we used normalization.}
+\label{fig:training_loss}
+\end{figure}
+
+Some of our results were much worse and not as precise or accurate as others. Using the TCN model, we got the closest we could to an accurate model, which gave us a Mean Square Error of 2303.7336. This is not very precise, so we attempted to shorten our time scale from all of the data to just 2 weeks of data. Again, our results were not as accurate as we had hoped, and this time our Mean Square Error we calculated was approximately 383 (This value varied a fair bit based on which two-week period we were calculating), which was still quite a bit off from what we expected.
+
+The CNN model had an MSE of 10164.3618 in the case where we fed most of the data. I will display some results for this. The graphs below are for the TCNs (they were the best ones).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_10_01.png}
+\caption{Predicted vs Actual CO$_2$ for Sensor 1. The above graph is for predictions based on about 300 days of data.}
+\label{fig:prediction_300days}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{fig_10_02.png}
+\includegraphics[width=0.49\textwidth]{fig_10_03.png}
+\caption{Predicted vs Actual CO$_2$ for Sensor 1. The graphs above are for models based on about 4 weeks of data. We removed the predictions that were near 0 because the actual readings were also near 0 at that point.}
+\label{fig:prediction_4weeks}
+\end{figure}
+
+Some of the reasons that we think could cause this inaccuracy include issues with the dataset where nearly 250--300 days worth of missing sensor data, possible readings of the sensors being inaccurate due to sporadic readings, and we also believe that the water concentration or moisture readings on the sensors may also cause discrepancies in readings. Possible solutions for some of these include recalibration of sensors and possibly replacing the sensors every so often, although this may be a challenge in the sense that some of the sensors within the LEOs may not be reachable without disturbing the soil and basalt. In our efforts, we understand that some of these issues may come about and present themselves at inconvenient times, but nevertheless, we were able to provide these results to the best of our ability. Another issue is that we don't have a direct way to measure the amount of CO$_2$ mineralized in the basalt. This severely restricts what we can predict. We also don't have a good indirect method to measure this. It looks like the CO$_2$ concentration in the pores didn't vary much because the basalt was nowhere near saturation, or because it wasn't an entirely closed system where we could calculate the amount of CO$_2$ in basalt based on the remaining CO$_2$ in the entirety of the room in which the LEO is contained. The large sequestration projects kept track of how much CO$_2$ was sent and how much remained. We were not able to do that with our model.
+
+\section{Acknowledgments}
+
+Bhakta and Nagireddy appreciate the efforts put forth by Biosphere~2, the University of Arizona, Dr.\ Ildar Gabitov, and PhD student Ilya Kuk for providing data sets and necessary information to assist in creating models for the project.
+
+\begin{thebibliography}{9}
+
+\bibitem{boruah2025basalt}
+Boruah, A. (2025). Basalt: A viable host rock for CO$_2$ sequestration and Mineralization. \textit{Springer Climate}, 95--107. \url{https://doi.org/10.1007/978-3-031-81021-3_7}
+
+\bibitem{feng2025hybrid}
+Feng, Z., Yan, B., Shen, X., Zhang, F., Tariq, Z., Ouyang, W., \& Han, Z. (2025). A hybrid CNN-transformer surrogate model for the multi-objective robust optimization of geological carbon sequestration. \textit{Advances in Water Resources}, 196, 104897. \url{https://doi.org/10.1016/j.advwatres.2025.104897}
+
+\bibitem{huang2024study}
+Huang, S. (2024). Study on factors affecting CO$_2$ sequestration in Basalt. \textit{Springer Series in Geomechanics and Geoengineering}, 138--144. \url{https://doi.org/10.1007/978-3-031-78690-7_14}
+
+\bibitem{leo}
+Landscape evolution observatory (LEO). Biosphere~2. \url{https://biosphere2.org/research/research-initiatives/landscape-evolution-observatory-leo}
+
+\bibitem{raza2022carbon}
+Raza, A., Glatz, G., Gholami, R., Mahmoud, M., \& Alafnan, S. (2022). Carbon mineralization and geological storage of CO$_2$ in basalt: Mechanisms and technical challenges. \textit{Earth-Science Reviews}, 229, 104036. \url{https://doi.org/10.1016/j.earscirev.2022.104036}
+
+\bibitem{tariq2023machine}
+Tariq, Z., Ali, M., Yan, B., Sun, S., \& Hoteit, H. (2023). Machine learning modeling of saudi arabian basalt/CO$_2$/brine wettability prediction: Implications for CO$_2$ geo-storage. \textit{57th U.S. Rock Mechanics/Geomechanics Symposium}. \url{https://doi.org/10.56952/arma-2023-0755}
+
+\bibitem{finetuning}
+Wikimedia Foundation. (2025, March 14). Fine-tuning (deep learning). \textit{Wikipedia}. \url{https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)}
+
+\bibitem{yao2023application}
+Yao, P., Yu, Z., Zhang, Y., \& Xu, T. (2023). Application of machine learning in carbon capture and storage: An in-depth insight from the perspective of geoscience. \textit{Fuel}, 333, 126296. \url{https://doi.org/10.1016/j.fuel.2022.126296}
+
+\end{thebibliography}

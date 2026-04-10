@@ -1,0 +1,735 @@
+% ==========================================
+% EXTRACTED FROM PDF - FULL CONTENT
+% ==========================================
+
+% ========== FULL TEXT ==========
+% ===== PAGE 1 =====
+1 
+ 
+Modeling CO2 Emissions in the Tropical Rainforest Biome at Biosphere 2 
+ 
+Andrea Molina and Mekenzie Lach 
+Department of Mathematics, University of Arizona 
+Math 485: Mathematical Modeling 
+Ildar Gabitov, Ilia Kuk 
+May 12, 2025 
+ 
+Keywords: Biosphere 2, Tropical Rainforest, CO2 flux, Photosynthesis, Respiration, Machine 
+Learning, Neural Networks, Carbon Sequestration, Linear Regression, Pseudo Inverse, Singular 
+Value Decomposition, Mean Squared Error 
+ 
+1.​ ABSTRACT 
+ 
+Tropical rainforests serve as major carbon sinks, but rising temperatures may compromise their 
+CO2 uptake. We min-max normalized 52,416 15-minute observations of temperature, humidity, 
+solar radiation, and CO2 at three canopy levels, and then used them to develop real-time 
+forecasting models for Biosphere 2’s enclosed tropical mesocosm. A simple multivariate linear 
+regression solved via the Moore–Penrose pseudo-inverse achieved a normalized validation mean 
+squared error (MSE) of 0.020, outperforming a 27-input feed-forward neural network (two 
+hidden ReLU layers of 64 and 32 units) whose MSE exceeded 0.29. This represents a 93% error 
+reduction in favor of the linear model, which also offers interpretability and computational 
+efficiency. We recommend automated sensor-anomaly detection, expanded feature sets (e.g., soil 
+moisture, vapor-pressure deficit), and exploration of time-series architectures (e.g., RNNs or 
+attention models) to further improve CO2 flux forecasts. 
+ 
+2.​ INTRODUCTION 
+ 
+Climate change is projected to raise global temperatures by 4-6 °C (8-12 °F) over the next 
+century, placing tropical rainforests under unprecedented stress.  With rainforests acting as the 
+Earth's largest natural carbon sinks, approaching their physiological temperature limits can 
+inhibit their capacity to absorb carbon dioxide (CO2).  Having a predictive tool that can forecast 
+carbon flux dynamics under shifting thermal and moisture regimes is essential to both in-house 
+ecosystem management and the refinement of global carbon cycle models. 
+ 
+Biosphere 2’s enclosed tropical rainforest mesocosm offers an unparalleled platform for 
+developing and testing such predictive models.  In preparation for this project, we visited the 
+20,000 sq. ft facility (Photo 1), modeled on the Amazon Basin, and spoke directly with the head 
+operators to orient ourselves to the space.  The mesocosm features around 100 plant species up to 
+80 ft. tall, plus several insects such as ants, cockroaches, snails, and spiders.  Within the biome 
+are six simulated habitats: lowland rainforest, terraces (papaya, coffee, palms), ginger belts 
+(banana, ginger, bird‐of‐paradise), bamboo screens, varzea floodplain, and the tepui cloud forest 
+as indicated in Figure 1, each underlain by synthesized soils ranging from sandy loam to clayey 
+loam over a gravelly granite subsoil. Four meteorology poles record temperature, humidity, solar 
+radiation, and wind every 15 minutes, while three dedicated CO2 sensors monitor atmospheric 
+concentrations year round. Precise control over temperature (which can reach up to 58 °C at the 
+
+
+% ===== PAGE 2 =====
+2 
+ 
+canopy), airflow (via an under‐canopy wind tunnel and “lungs” expansion chambers), and 
+chemical CO2 scrubbing (using NaOH to counteract concrete carbonation) make this enclosure 
+an ideal testbed for isolating drivers of carbon cycling. 
+ 
+Accurately forecasting CO2 flux in such a system remains challenging. Plants take in CO2 during 
+photosynthesis and convert it into chemical energy, with rates that ebb and flow over the diurnal 
+cycle. As a result, CO2 decreases during the day from absorption by photosynthesis and increases 
+at night by CO2 release through respiration. Canopy level differences further modulate flux with 
+emergent and canopy foliage intercepting the bulk of incoming radiation and thus assimilating 
+CO2 far more quickly than the shaded understory plants.  As midday heat peaks, many species 
+will switch into a conservation mode early, closing stomata and effectively pausing net CO2 
+uptake. These dynamics also vary seasonally and with weather as photosynthetic capacity and 
+respiration flux shift between cool, low‐light winters and hot, sunny summers or cloudy, 
+diffused‐light days, which all alter the balance of carbon exchange.  Because Biosphere 2 is a 
+closed system without external CO2 inputs from animals, surrounding industries, or other 
+ecosystems, its background CO2 concentrations remain lower than in an open forest.  Accounting 
+for this baseline difference is critical when interpreting model outputs and translating predictions 
+to natural, unenclosed forests. Understanding and integrating these overlapping biotic and 
+physical controls is therefore essential for calibrating our predictive model and ensuring its 
+broader applicability under future climate scenarios. 
+ 
+To address these complexities, we collaborated with Ilia Kuk, a graduate student within the 
+University of Arizona Department of mathematics, to compile high-frequency sensor data on 
+solar radiation, temperature, humidity, and CO2 directly from the Biosphere 2 sensors.  We then 
+developed and validated a machine-learning model that utilizes neural network algorithms to 
+predict real-time CO2 emissions across the rainforest biomes: understory, canopy, and emergent 
+layers.  Locally, this model can optimize sensor configurations and experimental schedules (e.g., 
+drought studies) by forecasting flux under varying conditions.  Globally, it can provide refined 
+projections of tropical forest carbon sequestration under future warming scenarios, enhancing our 
+ability to predict and manage the Earth’s critical carbon balance.  
+ 
+3.​ EXISTING MODELS 
+ 
+Early studies in Biosphere 2 highlighted the primacy of diurnal and environmental drivers of net 
+ecosystem exchange (NEE). Rosenthal et al. (1999) demonstrated that daytime photosynthesis 
+induces a CO2 drawdown and nighttime respiration causes a rebound, with NEE highly sensitive 
+to temperature, light, and soil moisture. Lin et al. (1998) extended this work using a “big-leaf” 
+model, linking midday photosynthetically active radiation (PAR) to peak carbon flux and 
+showing elevated CO2 amplifies canopy uptake with minimal soil-respiration effects. Building on 
+these insights, our study applies machine-learning algorithms to high-frequency sensor 
+data—temperature, humidity, radiation, and CO2 to assess whether a fixed-coefficient linear 
+model or a flexible neural network better captures real-time flux dynamics. 
+ 
+4.​ METHODS 
+ 
+
+
+% ===== PAGE 3 =====
+3 
+ 
+We leveraged high-resolution time-series measurements of humidity, temperature, and solar 
+radiation from Biosphere 2’s tropical rainforest sensors to build a predictive model of CO2 flux at 
+three canopy levels.  By integrating and normalizing these multi-sensor datasets, our methods 
+quantify how key environmental drivers govern CO2 exchange on 15-minute timescales. This 
+framework allows us to assess rainforest carbon sequestration efficiency under varied scenarios 
+such as increased cloud cover or drought and to project whether these ecosystems will remain 
+robust carbon sinks or shift towards net CO2 sources as climate conditions evolve. The following 
+sections describe in detail our data acquisition, preprocessing, model development, and 
+performance and evaluation protocols. 
+ 
+4.1 Software and Computational Resources 
+This model will be completed using Conda as the package manager, Python as the programming 
+language, and Visual Studio Code (VS Code) as the editing software.  Within the program, there 
+will be a created environment that utilizes dependencies such as python, pip, numpy, pytorch, 
+and matplotlib.  These dependencies will be utilized for data processing, machine learning, and 
+model organization.  The primary data source for this model consists of experimental datasets 
+from Biosphere 2 in order to provide comprehensive environmental metrics such as CO2 flux, 
+solar radiation, temperature, and humidity.  To facilitate model training and testing, 
+computational resources will include both cloud-based and local computing environments in 
+order to ensure scalability and performance in processing large datasets and complex machine 
+learning models. 
+ 
+4.2 Data Acquisition and Preprocessing 
+Environmental time‐series data were loaded from two serialized Python files (control.p and 
+sensors.p) using the pickle module. After un‐pickling, these yielded arrays of shape: 
+ 
+Control: [1,52416], Sensors: [73,52416] 
+ 
+where the 73 sensor‐rows comprise 71 active environmental sensors plus two auxiliary control 
+channels (not used further). We then imported three Excel workbooks: facility_data, 
+research_data, and general_data which map sensor indices either by human‐readable names or 
+by (id, var_id) tags: 
+●​ facility_data (22 entries) used string labels; we extracted rows labeled “CO2”, “TMP” 
+(temperature), and “HUM” (humidity). 
+●​ research_data (21 entries) used (id, var_id); using the excel files we decoded  
+○​ var_id = 16, 26 → temperature 
+○​ var_id = 15 → humidity 
+○​ var_id = 12, 19 → radiation 
+●​ general_data (28 entries) contained no relevant sensor rows and was therefore omitted 
+from further analysis. 
+From these lookups we built two core matrices: 
+●​
+, the three CO₂ channels (1 m, 13 m, Mountain Tower), 
+𝑌∈ℝ
+3×52416 
+●​
+, concatenation of humidity (7 sensors), temperature (17 sensors), and 
+𝑋∈ℝ
+27×52416
+radiation (3 sensors). 
+ 
+Prior to modeling, we applied min-max normalization to each row independently: 
+
+
+% ===== PAGE 4 =====
+4 
+ 
+ 
+𝑥𝑖=
+𝑥𝑖−𝑚𝑖𝑛(𝑥𝑖)
+𝑚𝑎𝑥(𝑥𝑖)−𝑚𝑖𝑛(𝑥𝑖)
+So that 
+ regardless of original units or scale. 
+𝑥𝑖∈[0, 1]
+ 
+4.3 Training–Validation Split 
+The full dataset of 52,416 timestamps was partitioned into an 80/20 split: 
+●​
+ 
+𝑛𝑡𝑟𝑎𝑖𝑛= 0. 8 × 52416 = 41932
+●​
+ 
+𝑛𝑣𝑎𝑙= 52416 −41932 = 10484
+Thus, 
+ 
+𝑋= [𝑋𝑡𝑟𝑎𝑖𝑛,  𝑋𝑣𝑎𝑙]
+ 
+𝑌= [𝑌𝑡𝑟𝑎𝑖𝑛,  𝑌𝑣𝑎𝑙]
+ 
+4.4 Linear Regression Baseline via Pseudo-Inverse 
+As a baseline, we fit a multivariate linear model  
+  
+𝑌≈𝑀𝑋
+where 
+. To compute 
+ in closed form, we used the Moore-Penrose pseudo inverse of
+𝑀∈ℝ
+3𝑥27
+𝑀
+. First, singular value decomposition (SVD) factorizes. 
+𝑋𝑡𝑟𝑎𝑖𝑛
+ 
+𝑋𝑡𝑟𝑎𝑖𝑛= 𝑈Σ𝑉
+𝑇
+where 
+, 
+, 
+.  The pseudo-inverse is 
+𝑈∈ℝ
+27𝑥27 Σ∈ℝ
+27𝑥𝑛𝑡𝑟𝑎𝑖𝑛𝑉∈ℝ
+𝑛𝑡𝑟𝑎𝑖𝑛𝑥𝑛𝑡𝑟𝑎𝑖𝑛
+, 
+ 
+𝑋𝑡𝑟𝑎𝑖𝑛
+−1
+= 𝑉Σ
+−1𝑈
+𝑇Σ𝑖𝑖
+−1 =
+1
+Σ𝑖𝑖
+ 
+𝑋𝑡𝑟𝑎𝑖𝑛
+−1
+= [52416, 27]
+Thus, 
+ 
+𝑀= 𝑌𝑡𝑟𝑎𝑖𝑛𝑋𝑡𝑟𝑎𝑖𝑛
+−1
+= [3, 27]
+Prediction on validation data then follows 
+ 
+𝑌𝑝𝑟𝑒𝑑= 𝑀𝑋𝑣𝑎𝑙= [3,  52416]
+An initial fit of the un-normalized linear model returned a total squared error 
+ 
+𝐿= ||𝑌𝑣𝑎𝑙−𝑌𝑝𝑟𝑒𝑑||
+𝐹
+2 =
+𝑖=1
+3
+∑
+𝑗=1
+𝑛𝑣𝑎𝑙
+∑[𝑌𝑣𝑎𝑙−𝑌𝑝𝑟𝑒𝑑]
+𝑖𝑗
+2 ≈5. 40 × 10
+8
+
+
+% ===== PAGE 5 =====
+5 
+ 
+which motivated normalization.   
+ 
+To compare across models, we also report the Mean Squared Error (MSE): 
+ 
+𝑀𝑆𝐸=
+1
+3𝑛𝑣𝑎𝑙𝑖,𝑗
+∑(𝑌𝑣𝑎𝑙−𝑌𝑝𝑟𝑒𝑑)
+𝑖𝑗
+2
+After rescaling, 
+, a reduction 532,000 times smaller (about 99.98%) so all 
+𝐿≈1. 015 × 10
+3
+further model comparisons (linear and neural) report MSE on the normalized data set. 
+ 
+4.5 Neural Network Modeling 
+Given the non‐linearity in environmental responses, We trained a feed-forward neural network 
+as follows: 
+●​ Input Layer: 27 normalized features (humidity, temperature, and radiation) 
+●​ Hidden layers: 
+○​ Layer 1: 64 units, ReLU activation 
+○​ Layer 2: 32 units, ReLU activation 
+●​ Output Layer: 3 units (for the three CO2 sensors), linear activation 
+All inputs  and targets  were min-max normalized to [0,1] and the dataset was via the same 
+𝑋
+𝑌
+80/20 split as above. 
+ 
+Optimization used the Adam algorithm (learning rate = 0.001), batch size = 128, over 200 
+epochs, minimizing the MSE loss 
+ 
+𝐿𝑀𝑆𝐸=
+1
+3𝑁𝑏𝑏𝑎𝑡𝑐ℎ
+∑||𝑌−𝑌𝑝𝑟𝑒𝑑||
+2
+2
+Model performance was then evaluated on the normalized validation set via the same MSE 
+metric above, and by overlaying predicted vs. true CO2 time series at 1 m, 13 m, and the 
+Mountain Tower (with a vertical marker at the 41932 column to show the train-validation 
+boundary). 
+ 
+​
+4.6 Performance Evaluation 
+We compared the linear and neural models on: 
+1.​ MSE on validation set 
+2.​ Time-series plots of the three CO2 channels, overlaying 
+and 
+ 
+𝑌𝑝𝑟𝑒𝑑
+𝑌𝑡𝑟𝑎𝑖𝑛
+3.​ Train-validation split marker at column 41932 (red vertical line) to visually inspect 
+overfitting. 
+Together, these metrics demonstrate how the SVD-based linear solution captures the dominant 
+linear correlations, while the FFNN flexibility fits non-linear patterns in solar radiation, 
+temperature, and humidity. 
+ 
+5.​ RESULTS 
+ 
+
+
+% ===== PAGE 6 =====
+6 
+ 
+5.1 Exploratory Data Analysis 
+In Figure 2A–D, the combined one-day time series for CO2, temperature, humidity, and radiation 
+reveal both the expected ecosystem signals and clear unwanted features. Both the 1 meter (1 m) 
+and 13 meter (13 m) CO2 sensors capture the diurnal signature of high pre-dawn concentrations, 
+drawdown through midday, and rebound at night, while the mountain tower sensor instead 
+records persistently negative values. Temperature traces largely follow the anticipated daytime 
+warming and nighttime cooling, although a small subset of sensors (id_1, var_id 25; id_0, var_id 
+25; id_85, var_id 16; id_81, var_id 16) produce uncharacteristic profiles. Humidity remains 
+nearly constant across all but one channel (id_61, var_id 15), consistent with the 
+controlled-environment design. In contrast, radiation readings show virtually no 
+sunrise-to-sunset variation, suggesting sensor saturation or logging misconfiguration. Notably, 
+each panel begins with an eight-hour “zero” baseline depicting a sensor initialization or 
+timestamp misalignment that should be corrected before further analysis. 
+ 
+When those same CO2 channels are plotted individually in Figure 3A–C, the 1 m and 13 m 
+sensors continue to display the characteristic diurnal oscillation, albeit still preceded by the initial 
+flat line, whereas the mountain tower trace remains discordant, showing no coherent daily cycle 
+and maintaining negative values throughout. This divergence strongly implies a miscalibration or 
+possible mislabeling of the mountain “CO2” channel, and calls its validity into question for any 
+downstream modeling. 
+ 
+Aggregating across days in Figure 4A–C sharpens these contrasts with the average daily curves 
+at 1 m and 13 m, clearly depicting the nighttime increase and daytime decrease driven by 
+photosynthesis and respiration, while the mountain sensor’s mean profile remains distorted and 
+lacks a recognizable diurnal pattern. Such persistent skew reinforces the decision to exclude or 
+fully recalibrate the mountain data to preserve the integrity of our carbon-flux estimates. 
+ 
+Based on these observations, we recommend first removing or correctly timestamping the initial 
+eight-hour plateau to eliminate the startup issue. Next, the mountain tower CO2 sensor should be 
+excluded from analyses or subjected to thorough recalibration and channel-assignment 
+verification. Anomalous temperature and humidity sensors warrant cross-checking against 
+calibration logs, and radiation channels should be reconfigured (sampling intervals and 
+measurement ranges) to capture true post-sunset declines. Proceeding with modeling using only 
+the validated 1 m and 13 m CO2 datasets will ensure that subsequent results faithfully reflect 
+biophysical processes rather than instrumentation errors. 
+ 
+5.2 Baseline Linear Regression Model 
+To establish a simple benchmark, we fit ordinary least squares regression models to the CO2 time 
+series at each elevation, using 80% of the data for training and the remaining 20% for validation. 
+Figures 5A–C display plots of measured versus predicted CO2 concentrations for the 1 m sensor 
+(Fig. 5A), 13 m sensor (Fig. 5B), and the mountain‐tower sensor (Fig. 5C). In each panel, 
+samples to the left of the red-dotted line belong to the training set, while those to the right belong 
+to validation. 
+ 
+At 1 m and 13 m (Figs. 5A–B), training points cluster tightly along the true values line, and 
+validation points show only slight deviations toward the series’ end.  In contrast, the 
+
+
+% ===== PAGE 7 =====
+7 
+ 
+mountain-tower plot (Fig. 5C) also aligns well overall but exhibits occasional large departures 
+and an almost constant response that likely stems from outliers or the sensor’s negative-value 
+bias and unreliability. 
+ 
+Table 1 summarizes the models’ mean squared errors (MSE) on both raw and normalized data. 
+On the raw scale, the 1 m model yields a training MSE of 4,884.95 and a validation MSE of 
+10,884.48; the 13 m model gives 4,782.50 (train) and 11,618.57 (val); and the mountain‐tower 
+model returns 1.87 (train) and 24.90 (val). After per-sensor min–max normalization, training 
+MSE values shrink to 0.0089 (1 m), 0.0090 (13 m), and virtually 0 (mountain), while validation 
+MSE values become 0.0199, 0.0218, and 0.0001, respectively. 
+ 
+MSE quantifies the average squared error between predictions and observations where a low 
+training MSE indicates the model captures the primary linear trend, and any increase in 
+validation MSE reflects reduced accuracy on new data. Here, the low normalized MSE values of 
+1 m and 13m in both training and validation sets indicate good predictive accuracy in the model.  
+Although the mountain-tower model’s normalized MSE is very low, its nearly constant output 
+artificially minimizes the error metric, making it difficult to judge the model’s true predictive 
+accuracy. 
+ 
+While linear regression recovers the dominant linear relationship in CO2 dynamics, the 
+remaining residual variance and the validation performance gaps reveal its inability to model the 
+underlying nonlinear, time-dependent processes fully. This motivates the adoption of more 
+flexible machine-learning approaches such as neural network models to better capture the 
+complex dependencies in our sensor data. 
+ 
+5.3 Neural Network Model 
+Figures 6A–C replicate the true-vs-predicted CO2 plots for the neural network at each elevation: 
+1 m (Fig. 6A), 13 m (Fig. 6B), and mountain tower (Fig. 6C) using the same 80/20 split 
+(red-dotted line) and true data reference line as in the linear benchmarks. Visually, the neural 
+network’s predictions mirror those of the linear models: tight clustering around the data for the 1 
+m and 13 m sensors, with slight deviations, and a largely flat, erratic trace for the mountain 
+tower. 
+ 
+Quantitatively, in over 200 training epochs (with MSE recorded every 20 epochs), the network 
+achieved an average training MSE of 0.00316 and an average validation MSE of 0.01072.  On 
+the final evaluation, the normalized validation MSE at 1 m was 0.2887, at 13 m it was 0.3270, 
+and at the mountain tower it was 0.0014. 
+ 
+Contrary to expectations, the neural network does not improve predictive accuracy; its validation 
+MSE at 1 m and 13 m is more than an order of magnitude higher than that of the simple linear 
+models, while at the mountain level it only marginally exceeds the baseline as indicated in Table 
+2. This suggests that, for these largely periodic CO2 signals, the additional complexity of our 
+current network architecture fails to capture meaningful nonlinear structure and may even overfit 
+to noise. In practice, linear regressions remain the more reliable predictors under these 
+conditions, and further work should explore alternative architectures (e.g., recurrent networks or 
+
+
+% ===== PAGE 8 =====
+8 
+ 
+attention mechanisms), rigorous hyperparameter tuning, and augmented feature sets to unlock 
+the potential benefits of deep learning for CO2 flux modeling. 
+ 
+6.​ DISCUSSION 
+ 
+Our results demonstrate that, within the tightly controlled environment of the Biosphere 2 
+tropical mesocosm, a simple multivariate linear regression model can outperform a feed-forward 
+neural network for forecasting CO2 flux. The linear model’s normalized validation MSE values 
+of ≈0.02 at both the 1 m and 13 m strata indicate that the dominant diurnal drawdown and 
+nighttime release patterns are captured principally by linear combinations of temperature, 
+humidity, and radiation. In contrast, the neural network’s higher validation errors (0.29 and 0.33, 
+respectively) suggest that its additional layers of nonlinearity offer little benefit and may even 
+overfit to sensor noise when the signals of interest are strongly periodic and low dimensional. 
+ 
+These findings align with prior work showing that, for systems with well-characterized, cyclical 
+drivers, linear approaches often suffice and yield interpretable parameter estimates (Rosenthal et 
+al., 1999; Lin et al., 1998). In our case, the closed-system baseline CO2 concentration and the 
+repeatable diurnal forcing appear to dominate the variance in the data, leaving little residual 
+structure for a neural network to exploit. Moreover, the neural network’s dependence on 
+hyperparameter tuning and larger training volumes may have exacerbated overfitting, whereas 
+the linear model benefits from a closed-form solution via the Moore-Penrose pseudo-inverse. 
+ 
+6.1 Limitations 
+Several factors may have constrained model performance and generalizability. First, 
+instrumentation issues (particularly the miscalibrated mountain-tower sensor and saturated 
+radiation channels) introduced extraneous variance that could bias both models. Although we 
+excluded the mountain-tower data in later iterations, preprocessing steps to detect and correct 
+such anomalies must be automated in future work. Second, our feature set omitted potentially 
+influential drivers such as soil moisture, atmospheric pressure, and vapor-pressure deficit; their 
+inclusion could unlock nonlinear relationships better suited to deep-learning architectures. 
+Finally, the single-season dataset limits our ability to assess model robustness under varying 
+climatic conditions. 
+ 
+6.2 Implications and Future Directions 
+For operational ecosystem management at Biosphere 2, the linear model offers a lightweight, 
+transparent forecasting tool that can be integrated immediately into the facility’s control system. 
+Looking ahead, we recommend (1) systematic sensor recalibration and anomaly detection 
+pipelines; (2) expansion of the feature set to include additional environmental metrics; and (3) 
+exploration of time-series-specific models such as recurrent neural networks or attention-based 
+architectures that can leverage temporal dependencies beyond instantaneous snapshots. 
+Controlled perturbation experiments (e.g., simulated drought or temperature ramps) would 
+further test model transferability to open-air tropical systems. Ultimately, by marrying 
+interpretability with targeted nonlinear methods, we can build more robust, generalizable 
+forecasts of tropical-forest carbon dynamics under climate change. 
+ 
+7.​ CONCLUSION 
+
+
+% ===== PAGE 9 =====
+9 
+ 
+ 
+In this study, we showed that a closed-form multivariate linear regression model consistently 
+outperforms a feed-forward neural network for forecasting diurnal CO2 flux in Biosphere 2’s 
+tropical rainforest mesocosm, achieving normalized validation MSE values of ≈0.02 versus 
+≈0.30. This result underscores the value of simple, interpretable models when system drivers are 
+strongly periodic and low-dimensional. Moving forward, we would implement automated 
+sensor-anomaly detection, expand our feature set (e.g., soil moisture, vapor-pressure deficit), and 
+explore time-series–specific architectures (e.g., RNNs, attention models) to improve robustness 
+and extend this framework toward natural forest ecosystems. 
+ 
+8.​ ACKNOWLEDGEMENTS 
+ 
+The authors of this paper would like to thank Biosphere 2 for their contribution in providing our 
+data set and for their support in our understanding of the Biosphere, its operations, and purpose.  
+We would also thank Dr. Ildar Gabitov and Ilia Kuk for their assistance in retrieving the data, and 
+the creation of our model. 
+ 
+9.​ REFERENCES 
+ 
+1.​ Arevalo, J., Zeng, X., Durcik, M. et al. (2020). Highly sampled measurements in a 
+controlled atmosphere at the Biosphere 2 Landscape Evolution Observatory. Scientific 
+Data 7, Volume 306. https://doi.org/10.1038/s41597-020-00645-5 
+2.​ Johnson, H. J. (2025, March 3). Rainforest. National Geographic Society. 
+https://education.nationalgeographic.org/resource/rain-forest/ 
+3.​ Leigh, L. S., Burgess, T., Marino, B. D. V., Wei, Y. D. (1999). Tropical rainforest biome 
+of Biosphere 2: Structure, composition and results of the first 2 years of operation. 
+Ecological Engineering, Volume 13(1-4), Pages 655-93. 
+https://doi.org/10.1016/S0925-8574(98)00092-5. 
+4.​ Lin, G. H., Marino, B. D. V., Wei, Y. D., Adams, J., Tubiello, F. N., Berry, J. A. (1998). 
+An experimental and modeling study of responses in ecosystems carbon exchanges to 
+increasing CO2 concentrations using a tropical rainforest mesocosm. Australian journal 
+of plant physiology, Volume 25(5), Pages 547-556. https://doi.org/10.1071/PP97152 
+5.​ Microsoft. (2023). Visual Studio Code (Version 1.87.0). [macOS]. 
+https://code.visualstudio.com/ 
+6.​ Miniconda. Computer software. Vers. [3.12.8]. Anaconda, Mar 19, 2025. Web. 
+[https://www.anaconda.com/docs/getting-started/miniconda/main] 
+7.​ Python Software Foundation. Python Language Reference, version 3.12. Available at 
+http://www.python.org 
+8.​ Rosenthal, Y., Farnsworth, B., Rodrigo Romo, F.V., Lin, G. H, Marino, B. D. V. (1999). 
+High quality, continuous measurements of CO2 in Biosphere 2 to assess whole 
+mesocosm carbon cycling, Ecological Engineering, Volume 13(1–4), Pages 249-262. 
+https://doi.org/10.1016/S0925-8574(98)00102-5. 
+9.​ Tropical Rain Forest. (n.d.). Biosphere 2. Retrieved March 21, 2025, from 
+https://biosphere2.org/research/research-initiatives/tropical-rain-forest 
+10.​Tropical Rain Forest Data. (n.d.). Biosphere 2. Retrieved March 21, 2025, from 
+https://biosphere2.org/tropical-rain-forest-data 
+
+
+% ===== PAGE 10 =====
+10 
+ 
+11.​Under the glass systems. (n.d.). Biosphere 2. Retrieved March 21, 2025, from 
+https://biosphere2.org/research/under-glass-systems 
+ 
+10.​TABLES 
+ 
+Table 1. Linear Regression Model Performance: Raw vs. Normalized MSE by Canopy Stratum 
+Note. Raw MSE is on the original scale; normalized MSE is per-sensor min–max scaling to 
+[0,1]. 
+Sensor 
+Location 
+Raw Training 
+MSE 
+Raw Validation 
+MSE 
+Normalized 
+Training MSE 
+Normalized 
+Validation MSE 
+1 meter (1 m) 
+4884.95 
+10884.48 
+0.0089 
+0.0199 
+13 meters (13 m) 4782.50 
+11618.57 
+0.0090 
+0.0218 
+Mountain Tower 
+1.87 
+24.90 
+0.0000 
+0.0001 
+ 
+Table 2. Normalized Validation MSE: Linear Regression vs. Neural Network 
+Sensor Location 
+Linear Model MSE 
+Neural Network MSE 
+1 meter (1 m) 
+0.0199 
+0.2887 
+13 meters (13 m) 
+0.0218 
+0.3270 
+Mountain Tower 
+0.001 
+0.0014 
+ 
+11.​FIGURES 
+ 
+ 
+Figure. 1 A detailed layout showing the habitats of the rainforest biome at the Biosphere 2 
+retrieved from Leigh et al. (1999). 
+ 
+
+
+% ===== PAGE 11 =====
+11 
+ 
+ 
+Figure. 2 One-day time series of CO2 concentration, temperature, humidity, and solar radiation. 
+All panels show an eight-hour zero baseline at the start, likely due to sensor initialization or 
+timestamp misalignment.  (A) The 1 m and 13 m CO2 sensors display the expected daytime 
+drawdown (photosynthesis) and nighttime rebound (respiration), while the mountain sensor 
+records persistently negative values, indicating a possible calibration error.  (B) Most 
+temperature values exhibit expected behavior, but sensors id_1, var_id 25; id_0, var_id 25; 
+id_85, var_id 16; id_81, var_id 16 exhibit aberrant profiles that warrant further inspection. (C) 
+Humidity remains nearly constant as expected in this controlled environment, except for an 
+outlier in id_61, var_id 15. (D) Radiation readings stay flat throughout the day rather than 
+declining after sunset, suggesting sensor saturation or logging misconfiguration. 
+ 
+ 
+Figure. 3 One-day CO2 time series for each elevation: (A) 1 m, (B) 13 m, and (C) 
+mountain-tower. All panels exhibit an eight hour flat baseline at the start (sensor initialization). 
+The 1 m and 13 m sensors display some diurnal drawdown during daylight and rebound at night, 
+while the mountain-tower sensor remains persistently negative with no recognizable daily cycle, 
+indicating miscalibration or mislabeling. 
+ 
+
+
+% ===== PAGE 12 =====
+12 
+ 
+ 
+Figure. 4 Mean daily CO2 concentration profiles averaged across all days for (A) the 1 m sensor, 
+(B) the 13 m sensor, and (C) the mountain‐tower sensor. Panels A and B clearly show the 
+characteristic daytime drawdown (photosynthesis) and nighttime rebound (respiration), whereas 
+panel C’s flat, negative‐biased profile lacks a discernible diurnal cycle, reinforcing the need to 
+exclude or recalibrate the mountain‐tower data. 
+ 
+ 
+Figure. 5 True vs. predicted CO2 concentrations from the linear regression baseline model for 
+(A) the 1 m sensor, (B) the 13 m sensor, and (C) the mountain-tower sensor. In each panel, points 
+left of the red-dotted line are training (80%) and those to the right are validation (20%). The 
+normalized validation MSE values are 0.0199 (1 m) and 0.0218 (13 m) which are very low, 
+indicating excellent linear predictive capability. The mountain-tower sensor shows large 
+deviations from the identity line and yet records an MSE of only 0.0001; its nearly constant, 
+negative-biased output artificially minimizes the error metric despite clear miscalibration. 
+
+
+% ===== PAGE 13 =====
+13 
+ 
+ 
+ 
+Figure. 6 True vs. predicted CO2 concentrations from the feed-forward neural network model for 
+(A) the 1 m sensor, (B) the 13 m sensor, and (C) the mountain-tower sensor, using the same 
+80/20 split. The network’s average validation MSE over all epochs is 0.01072, demonstrating its 
+overall ability to fit the periodic signals. However, at final evaluation the sensor-level MSE 
+values 0.2887 (1 m) and 0.3270 (13 m) exceed the linear benchmarks, reflecting greater scatter in 
+validation, while the mountain-tower MSE of 0.0014 again underestimates true prediction error 
+due to the sensor’s flat, erroneous trace. 
+ 
+12.​PHOTOS 
+ 
+ 
+Photo 1. Photos taken by the authors on a visit to the Rainforest Biome at the Biosphere 2.  (A) 
+Interior view of the closed‐ecosystem rainforest, showcasing the dense tropical vegetation. (B) 
+Detail of a meteorological pole equipped with CO₂, temperature, and light sensors that log data 
+
+
+% ===== PAGE 14 =====
+14 
+ 
+every 15 minutes; Biosphere 2 uses three CO2 sensors and has four such meteorology poles. (C) 
+One of the air‐circulation vents, integral to the conditioned airflow system that regulates and 
+monitors gas exchange within the biome. (D) Additional instruments and tools used for 
+environmental data collection and system maintenance. 
+ 
+13.​APPENDIX 
+ 
+ 
+Note: environment.yml specifying the biosphere environment with core dependencies: Python, 
+pip, NumPy, PyTorch, and Matplotlib for reproducible setup. 
+ 
+Note: Initial portion of main_1.py importing libraries, un-pickling control (control.p) and sensor 
+(sensors.p) datasets, printing their shapes, and listing top level keys. 
+
+
+% ===== PAGE 15 =====
+15 
+ 
+ 
+Note: Loop over facility_data, general_data, and research_data dictionaries to identify CO2, 
+humidity, temperature, and radiation sensor indices and generate human-readable labels via 
+Excel metadata. 
+ 
+Note: Definition of plot_series(indices, names, ylabel, title) to render one-day (15 min‐interval) 
+traces for any set of sensor indices with proper axis labels, legends, and layout. 
+
+
+% ===== PAGE 16 =====
+16 
+ 
+ 
+Note: Construction of input matrix  (humidity, temperature, radiation) and target  (CO2), 
+𝑋
+𝑌
+computation of the Moore-Penrose pseudo-inverse via torch.linalg.pinv, generation of 
+predictions (
+), and raw total‐squared‐error calculation. Row-wise min-max scaling of  
+𝑌𝑝𝑟𝑒𝑑
+𝑋
+and  into [0,1], re-computation of regression coefficients on normalized data. 
+𝑌
+ 
+
+
+% ===== PAGE 17 =====
+17 
+ 
+ 
+Note: Splitting normalized data into 80/20 train/val sets, fitting OLS with torch.linalg.pinv, 
+inverting normalization for raw‐scale metrics, printing raw and normalized MSE values for each 
+sensor, and plotting true vs. predicted CO2 with a train/val boundary. 
+ 
+Note: Definition of CO2Net (27-input → 64 → 32 → 3 layers with ReLU and linear output), 
+setup of PyTorch DataLoaders, 200-epoch training loop with Adam optimizer and MSE loss, 
+periodic validation prints, and final full-series normalized predictions plot. 
+ 
+ 
+
+
+
+% ========== FIGURE CAPTIONS FOUND ==========
+% Caption 1: Figure 1, each underlain by synthesized soils ranging from sandy loam to clayey...
+% Caption 2: Figure 2A–D, the combined one-day time series for CO2, temperature, humidity, and radiation...
+% Caption 3: Figure 3A–C, the 1 m and 13 m...
+% Caption 4: Figure 4A–C sharpens these contrasts with the average daily curves...
+% Caption 5: Fig. 5A), 13 m sensor (Fig. 5B), and the mountain‐tower sensor (Fig. 5C). In each panel,...
+% Caption 6: Fig. 5C) also aligns well overall but exhibits occasional large departures...
+% Caption 7: Fig. 6A), 13 m (Fig. 6B), and mountain tower (Fig. 6C) using the same 80/20 split 
+(red-dotted line)...
+% Caption 8: Figure 1, each underlain by synthesized soils ranging from sandy loam to clayey...
+% Caption 9: Figure 2A–D, the combined one-day time series for CO2, temperature, humidity, and radiation...
+% Caption 10: Figure 3A–C, the 1 m and 13 m...
+% Caption 11: Figure 4A–C sharpens these contrasts with the average daily curves...
+
+% ========== TABLES FOUND ==========
+% Table 1 (page 7): Table 1 summarizes the models’ mean squared errors (MSE) on both raw and normalized data....
+% Table 2 (page 7): Table 
+2. This suggests that, for these largely periodic CO2 signals, the additional complexity of o...
+% Table 3 (page 7): Table 1 summarizes the models’ mean squared errors (MSE) on both raw and normalized data....
+% Table 4 (page 7): Table 
+2. This suggests that, for these largely periodic CO2 signals, the additional complexity of o...
+% Table 5 (page 10): Table 1. Linear Regression Model Performance: Raw vs. Normalized MSE by Canopy Stratum...
+% Table 6 (page 10): Table 2. Normalized Validation MSE: Linear Regression vs. Neural Network...
+% Table 7 (page 10): Table 1. Linear Regression Model Performance: Raw vs. Normalized MSE by Canopy Stratum...
+% Table 8 (page 10): Table 2. Normalized Validation MSE: Linear Regression vs. Neural Network...
+
+% ========== BIBLIOGRAPHY ==========
+% REFERENCES 
+ 
+1.​ Arevalo, J., Zeng, X., Durcik, M. et al. (2020). Highly sampled measurements in a 
+controlled atmosphere at the Biosphere 2 Landscape Evolution Observatory. Scientific 
+Data 7, Volum...

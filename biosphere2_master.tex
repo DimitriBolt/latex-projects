@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{report}
+
+% Essential packages
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{pdfpages}
+
+% Page layout
+\geometry{margin=1in}
+
+% Graphics paths for all report images
+\graphicspath{%
+  {Reports/2020/TroySepulvedaSolway/images/}%
+  {Reports/2020/SalayOgrenLiu/images/}%
+  {Reports/2025/DierdorffPoonawala/images/}%
+  {Reports/2025/LachMolina/images/}%
+  {Reports/2025/NagireddyBhakta/images/}%
+}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Biosphere-2 Research Reports Collection},
+    pdfauthor={Various Authors},
+    bookmarksnumbered=true,
+}
+
+\title{Biosphere-2 Research Reports\\
+\Large Consolidated Collection 2020--2025}
+\author{Compiled Collection of Student Research}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document contains a consolidated collection of research reports related to Biosphere-2 experiments and analyses. The collection includes five reports spanning from 2020 to 2025, covering topics such as ocean heat exchange optimization, soil thermodynamic balance control, ENSO variability analysis, CO2 emissions modeling in tropical rainforest biomes, and CO2 uptake by basalt.
+
+All reports were conducted as part of research projects affiliated with the University of Arizona's Biosphere-2 facility.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=============================================================================
+% PART I: 2020 REPORTS
+%=============================================================================
+
+\part{2020 Reports}
+
+%-----------------------------------------------------------------------------
+\chapter{Optimization of Heat Exchange in Biosphere-2 Ocean}
+\label{ch:ocean2020}
+
+\textbf{Authors:} Lyra Troy, Sasha Sepulveda, Carl Solway\\
+\textbf{Date:} May 12, 2020
+
+\vspace{1em}
+
+\input{Reports/2020/TroySepulvedaSolway/content.tex}
+
+%-----------------------------------------------------------------------------
+\chapter{Optimization of Thermodynamic Balance Control in LEO}
+\label{ch:soil2020}
+
+\textbf{Authors:} Eli Salay, Joe Ogren, Parker Liu\\
+\textbf{Date:} May 2020
+
+\vspace{1em}
+
+\input{Reports/2020/SalayOgrenLiu/content.tex}
+
+%=============================================================================
+% PART II: 2025 REPORTS
+%=============================================================================
+
+\part{2025 Reports}
+
+%-----------------------------------------------------------------------------
+\chapter{ENSO Variability in Reanalysis Products}
+\label{ch:enso2025}
+
+\textbf{Authors:} Ruthie Marie Dierdorff, Kay Poonawala\\
+\textbf{Date:} May 12, 2025\\
+\textbf{Course:} MATH 485
+
+\vspace{1em}
+
+% Define image path prefix for this report
+\newcommand{\imgpath}{Reports/2025/DierdorffPoonawala/images/}
+
+\input{Reports/2025/DierdorffPoonawala/content.tex}
+
+%-----------------------------------------------------------------------------
+\chapter{Modeling CO$_2$ Emissions in Tropical Rainforest Biome}
+\label{ch:rainforest2025}
+
+\textbf{Authors:} Mekenzie Ireland Lach, Andrea Molina\\
+\textbf{Date:} May 12, 2025\\
+\textbf{Course:} MATH 485
+
+\vspace{1em}
+
+\input{Reports/2025/LachMolina/content.tex}
+
+%-----------------------------------------------------------------------------
+\chapter{Modeling CO$_2$ Uptake by Basalt}
+\label{ch:basalt2025}
+
+\textbf{Authors:} Balaaji Nagireddy, AJ Bhakta\\
+\textbf{Date:} May 11, 2025\\
+\textbf{Course:} MATH 485/585
+
+\vspace{1em}
+
+\input{Reports/2025/NagireddyBhakta/content.tex}
+
+\end{document}
